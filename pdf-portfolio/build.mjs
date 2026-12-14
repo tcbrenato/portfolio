@@ -93,24 +93,14 @@ const linkHtml = (p) => p.link
 
 // ---------- Pages ----------
 const P = {};
-P.cover = () => `<section class="page ed">
-  <header class="ed-mast"><span class="ed-brand">${esc(I.brand)}</span><span>${esc(L.portfolio)}</span><span>Édition 2026</span></header>
-  <h1 class="ed-name">${esc(I.name)}</h1>
-  <div class="ed-deck"><span>${esc(I.title)}</span><span>${esc(I.subtitle)}</span></div>
-  <div class="ed-body">
-    <div class="ed-col">
-      <div class="ed-lbl">N° 01 — Profil</div>
-      <p class="ed-lead">${esc(C.cover.pitch)}</p>
-      <dl class="ed-facts">
-        <dt>Basé à</dt><dd>${esc(I.city)}</dd>
-        <dt>Expérience</dt><dd>${esc(C.profile.figures[0].value)} ${esc(C.profile.figures[0].label)}</dd>
-        <dt>Projet phare</dt><dd>${esc(C.copaf.title)} — ${esc(C.copaf.subtitle.split('—')[0].trim())}</dd>
-        <dt>Marque</dt><dd>${esc(I.brand)} · <a href="${esc(I.sites[1].href)}">${esc(I.sites[1].display)}</a></dd>
-      </dl>
-    </div>
-    <figure class="ed-photo"><img src="assets/photos/portrait-podium-nb.jpg" alt="${esc(I.name)}"><figcaption>${esc(I.officialName)}</figcaption></figure>
+P.cover = () => `<section class="page cover2">
+  <header class="cv-top"><div class="brand"><span class="mk"></span>${esc(I.brand)}</div><div class="cv-label">${esc(L.portfolio)}<span>2026</span></div></header>
+  <div class="cv-stage">
+    <img class="cv-photo" src="assets/photos/portrait-podium.jpg" alt="${esc(I.name)}">
+    <div class="cv-id"><div class="cv-name"><h1>${esc(I.name)}</h1></div><div class="cv-role">${esc(I.title)}</div></div>
+    <div class="cv-sub">${esc(I.subtitle)}</div>
+    <div class="cv-contact"><a href="mailto:${esc(I.email)}">${esc(I.email)}</a><i></i><a href="${esc(I.phones[0].href)}">${esc(I.phones[0].display)}</a><i></i><a href="${esc(I.sites[0].href)}">${esc(I.sites[0].display)}</a></div>
   </div>
-  <footer class="ed-foot"><a href="mailto:${esc(I.email)}">${esc(I.email)}</a><a href="${esc(I.phones[0].href)}">${esc(I.phones[0].display)}</a><a href="${esc(I.sites[0].href)}">${esc(I.sites[0].display)}</a><a href="${esc(I.linkedin.href)}">LinkedIn</a></footer>
 </section>`;
 
 P.profile = (n) => { const pr = C.profile; return `<section class="page">
@@ -148,11 +138,12 @@ P.copafA = (n) => { const c = C.copaf; return `<section class="page">
   ${foot(n)}</section>`; };
 
 P.copafB = (n) => { const c = C.copaf; return `<section class="page">
-  ${head(c.title + ' · 2 / 2', c.platformTitle)}
+  <div class="kicker" style="color:#0A4FA8">${esc(c.title)} · 2 / 2</div>
+  <h2 class="h" style="color:#00367F;font-size:19pt">${esc(c.platformTitle)}</h2><div class="rule" style="background:#1798F4"></div>
   <div class="feat" style="margin-top:5mm">${c.features.map((f) => `<div class="f"><h4>${esc(f.title)}</h4><p>${esc(f.text)}</p></div>`).join('')}</div>
   <div style="display:grid;grid-template-columns:1fr 50mm;gap:7mm;margin-top:9mm;align-items:end">
-    <div>${browser('assets/captures/copaf-diagnostic.jpg', c.link.display + '/diagnostic', 104)}<div class="cap">${esc(c.captions.diagnostic)}</div></div>
-    <div>${phone('assets/captures/copaf-diagnostic-mobile.jpg', 52, 106)}<div class="cap">${esc(c.captions.mobile)}</div></div>
+    <div>${browser('assets/captures/copaf-diagnostic.jpg', c.link.display + '/diagnostic', 82)}<div class="cap">${esc(c.captions.diagnostic)}</div></div>
+    <div>${phone('assets/captures/copaf-diagnostic-mobile.jpg', 50, 84)}<div class="cap">${esc(c.captions.mobile)}</div></div>
   </div>
   <div class="speaker" style="margin-top:9mm"><img src="assets/photos/portrait-speaker.jpg" alt=""><div><small>${esc(c.speakerTitle)}</small><p>${esc(c.speaker)}</p></div></div>
   ${foot(n)}</section>`; };
@@ -163,7 +154,7 @@ const projCard = (p) => `<article class="proj">
     <dl><dt>${esc(L.problem)}</dt><dd>${esc(p.problem)}</dd><dt>${esc(L.solution)}</dt><dd>${esc(p.solution)}</dd><dt>${esc(L.role)}</dt><dd>${esc(p.role)}</dd><dt>${esc(L.stack)}</dt><dd class="stk">${p.stack.map(esc).join(' · ')}</dd></dl>
     ${linkHtml(p)}</div></article>`;
 P.projects = (n, part) => { const pr = C.projects; const items = pr.items.slice(part * 3, part * 3 + 3); return `<section class="page">
-  ${part === 0 ? head(pr.heading, 'Solutions livrées', pr.intro) : head(pr.heading + ' · suite', 'Solutions livrées')}
+  ${part === 0 ? head(pr.heading, 'Solutions livrées', pr.intro) : `<div class="kicker">${esc(pr.heading)} · suite</div>`}
   ${items.map(projCard).join('')}
   ${foot(n)}</section>`; };
 
@@ -177,7 +168,7 @@ P.learn = (n) => `<section class="page">
   <div class="skills">${C.skills.groups.map((g) => `<div class="sk"><h4>${esc(g.title)}</h4><p>${g.items.map(esc).join(' · ')}</p></div>`).join('')}</div>
   ${foot(n)}</section>`;
 
-P.othersGithub = (n) => { const o = C.others, g = C.github; return `<section class="page">
+P.othersGithub = (n) => { const o = C.others, g = C.github; return `<section class="page tint">
   ${head('Réalisations & code', o.heading)}
   <div class="grid3">${o.items.map((it) => `<div class="oi"><h4>${esc(it.name)}</h4><p>${esc(it.text)}</p>${it.link ? `<a href="${esc(it.link.href)}">${esc(it.link.display)}</a>` : `<span class="nl">—</span>`}</div>`).join('')}</div>
   <div style="margin-top:8mm" class="kicker">Annexe</div>
@@ -199,7 +190,7 @@ P.contact = (n) => { const c = C.contact; return `<section class="page dark cont
   <div><div class="brand" style="display:flex;align-items:center;gap:2.5mm;font-weight:800"><span class="mk"></span>${esc(I.brand)}</div>
     <h2 style="margin-top:22mm">${esc(c.heading)}</h2><p class="txt">${esc(c.text)}</p></div>
   <div class="qrs">${c.qr.map((q) => `<a class="qr" href="${esc(q.href)}">${QR[q.href]}<small>${esc(q.label)}</small><span>${esc(q.display)}</span></a>`).join('')}</div>
-  <div><div class="me" style="margin-bottom:7mm"><img src="assets/photos/portrait-speaker-nb.jpg" alt=""><div><b>${esc(I.name)}</b><span>${esc(I.title)}</span></div></div>
+  <div><div class="me" style="margin-bottom:7mm"><img src="assets/photos/portrait-speaker.jpg" alt=""><div><b>${esc(I.name)}</b><span>${esc(I.title)}</span></div></div>
     <div class="cgrid">${contactsBlock()}${ci('pin', 'Basé à', I.city)}</div></div>
   ${foot(n)}</section>`; };
 
@@ -265,8 +256,7 @@ async function main() {
   const full = [P.cover(), P.profile(2), P.experience(3), P.copafA(4), P.copafB(5), P.projects(6, 0), P.projects(7, 1), P.learn(8), P.othersGithub(9), P.contact(10)];
   const short = [S.one(1), S.copaf(2), S.projects(3), S.last(4)];
   const suffix = lang === 'fr' ? '' : ` ${lang.toUpperCase()}`;
-  const jobs = [['full', full, `Portfolio Renato TCHOBO${suffix}.pdf`]];
-  if (process.argv.includes('--court')) jobs.push(['short', short, `Portfolio Renato TCHOBO court${suffix}.pdf`]);
+  const jobs = [['full', full, `Portfolio Renato TCHOBO${suffix}.pdf`], ['short', short, `Portfolio Renato TCHOBO court${suffix}.pdf`]];
   const browserI = await chromium.launch();
   for (const [key, pages, file] of jobs) {
     const htmlPath = path.join(ROOT, `_${key}-${lang}.html`); // à la racine pour les chemins relatifs
