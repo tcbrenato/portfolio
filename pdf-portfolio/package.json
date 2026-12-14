@@ -1,0 +1,1 @@
+{"name":"portfolio-pdf","private":true,"type":"module","scripts":{"build":"node build.mjs"},"dependencies":{"@fontsource/inter":"^5.3.2","pdf-lib":"^1.17.1","qrcode":"^1.5.4","sharp":"^0.35.6"}}
